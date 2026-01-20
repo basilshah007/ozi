@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Baby A–Z</title>
+  <meta name="description" content="A cute Baby A–Z website for memories, milestones, and an alphabet page." />
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --card:#ffffff;
+      --text:#1f2a37;
+      --muted:#6b7280;
+      --accent:#ff5fa2;
+      --accent2:#7c3aed;
+      --ring:rgba(255,95,162,.25);
+      --shadow: 0 10px 30px rgba(17,24,39,.08);
+      --radius: 18px;
+      --max: 1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 0%, rgba(255,95,162,.12), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(124,58,237,.10), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px;}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(255,247,251,.75);
+      border-bottom: 1px solid rgba(17,24,39,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      padding:10px 0;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 30px rgba(255,95,162,.20);
+      position:relative;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:10px;
+      border-radius:10px;
+      background: rgba(255,255,255,.25);
+    }
+    .links{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.08);
+      background: rgba(255,255,255,.7);
+      box-shadow: 0 8px 18px rgba(17,24,39,.05);
+      font-weight:600;
+      color: var(--text);
+    }
+    .pill:hover{outline:3px solid var(--ring)}
+    .hero{
+      padding: 26px 0 8px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .hero{grid-template-columns:1fr} }
+    .card{
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(17,24,39,.06);
+      padding: 18px;
+    }
+    .h1{
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+    .btn{
+      border:0;
+      cursor:pointer;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight:800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      box-shadow: 0 14px 30px rgba(124,58,237,.18);
+    }
+    .btn:hover{filter: brightness(1.03)}
+    .ghost{
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(17,24,39,.10);
+      color: var(--text);
+      box-shadow: 0 10px 20px rgba(17,24,39,.06);
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr} }
+    .mini h3{margin:0; font-size:15px}
+    .mini p{margin:6px 0 0; color:var(--muted); font-size:13.5px; line-height:1.45}
+    .tag{
+      display:inline-flex; gap:6px; align-items:center;
+      font-size:12px; font-weight:800;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(255,95,162,.12);
+      color: #8a0f42;
+      border:1px solid rgba(255,95,162,.20);
+      margin-bottom:10px;
+    }
+    .tag2{
+      background: rgba(124,58,237,.12);
+      color: #3d1d96;
+      border:1px solid rgba(124,58,237,.20);
+    }
+    .section-title{
+      margin: 26px 0 10px;
+      display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing:-.2px;
+    }
+    .section-title small{color:var(--muted)}
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 900px){ .two{grid-template-columns:1fr} }
+    .field label{display:block; font-size:12px; font-weight:800; margin-bottom:6px; color:#374151}
+    input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(17,24,39,.12);
+      outline: none;
+      background: rgba(255,255,255,.9);
+      font-family: var(--font);
+      font-size: 14px;
+    }
+    input:focus, textarea:focus{outline: 3px solid var(--ring); border-color: rgba(255,95,162,.35)}
+    textarea{min-height:120px; resize:vertical}
+    .muted{color:var(--muted)}
+    .divider{height:1px; background: rgba(17,24,39,.08); margin:14px 0}
+    .az{
+      display:grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 980px){ .az{grid-template-columns: repeat(4,1fr)} }
+    @media (max-width: 640px){ .az{grid-template-columns: repeat(2,1fr)} }
+    .tile{
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid rgba(17,24,39,.08);
+      background: rgba(255,255,255,.85);
+      box-shadow: 0 10px 22px rgba(17,24,39,.06);
+      display:flex; flex-direction:column; gap:8px;
+      min-height: 94px;
+    }
+    .tile strong{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-size: 16px;
+      letter-spacing:.4px;
+    }
+    .chip{
+      font-size: 11px;
+      font-weight:900;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(17,24,39,.06);
+      color: #111827;
+    }
+    .tile small{color: var(--muted); line-height:1.35}
+    footer{padding: 22px 0 32px; color:var(--muted); font-size:13px}
+    .toast{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 18px;
+      background: rgba(17,24,39,.92);
+      color: white;
+      padding: 10px 12px;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show{opacity:1; transform: translateX(-50%) translateY(-4px);}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Baby A–Z</span>
+      </a>
+
+      <nav class="links" aria-label="Main navigation">
+        <a class="pill" href="#about">About</a>
+        <a class="pill" href="#gallery">Gallery</a>
+        <a class="pill" href="#milestones">Milestones</a>
+        <a class="pill" href="#az">A–Z</a>
+        <a class="pill" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="home">
+    <section class="hero">
+      <div class="card">
+        <div class="tag">✨ Baby Memory Website</div>
+        <h1 class="h1" id="siteTitle">Welcome to our little star’s world</h1>
+        <p class="sub" id="siteSubtitle">
+          A cozy place for photos, milestones, stories, and a fun A–Z page. Edit the baby name and details below and it updates instantly.
+        </p>
+
+        <div class="row">
+          <button class="btn" type="button" onclick="scrollToId('az')">Go to A–Z</button>
+          <button class="btn ghost" type="button" onclick="scrollToId('contact')">Share with family</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid3">
+          <div class="mini">
+            <div class="tag tag2">📅 Today</div>
+            <h3 id="todayText">—</h3>
+            <p class="muted">Your local date shown automatically.</p>
+          </div>
+          <div class="mini">
+            <div class="tag">🍼 Baby</div>
+            <h3><span id="babyNameDisplay">Baby</span></h3>
+            <p class="muted" id="babyInfoLine">Born: — • City: —</p>
+          </div>
+          <div class="mini">
+            <div class="tag tag2">🎉 Age</div>
+            <h3 id="babyAge">—</h3>
+            <p class="muted">Enter DOB to calculate.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tag tag2">✍️ Quick Edit</div>
+        <p class="sub">Fill this and the website updates. Nothing is sent anywhere — it’s just your browser.</p>
+
+        <div class="two" style="margin-top:12px">
+          <div class="field">
+            <label for="babyName">Baby name</label>
+            <input id="babyName" placeholder="e.g., Amina" />
+          </div>
+          <div class="field">
+            <label for="babyDob">Date of birth</label>
+            <input id="babyDob" type="date" />
+          </div>
+        </div>
+
+        <div class="two" style="margin-top:12px">
+          <div class="field">
+            <label for="birthCity">City / Country</label>
+            <input id="birthCity" placeholder="e.g., Abu Dhabi, UAE" />
+          </div>
+          <div class="field">
+            <label for="parentName">Parent name</label>
+            <input id="parentName" placeholder="e.g., Basil" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <label for="welcomeMessage">Welcome message</label>
+          <textarea id="welcomeMessage" placeholder="Write a short message about your baby..."></textarea>
+        </div>
+
+        <div class="row">
+          <button class="btn" type="button" onclick="applyEdits()">Apply</button>
+          <button class="btn ghost" type="button" onclick="fillSample()">Use sample</button>
+        </div>
+
+        <p class="muted" style="margin:10px 0 0; font-size:12.5px">
+          Tip: After editing, you can save this file and upload it to GitHub Pages for a real website.
+        </p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About</h2>
+        <small>Baby details & short story</small>
+      </div>
+      <div class="card">
+        <p style="margin:0; font-size:15px; line-height:1.65" id="aboutText">
+          This is our baby’s special corner of the internet. We’ll share memories, cute moments, and milestones for family and friends.
+        </p>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-title">
+        <h2>Gallery</h2>
+        <small>Add your photos later</small>
+      </div>
+      <div class="two">
+        <div class="card">
+          <div class="tag">📸 Photo placeholders</div>
+          <p class="muted" style="margin:0 0 10px">
+            Replace these boxes with your baby photos. (For now, they’re cute placeholders.)
+          </p>
+          <div class="two">
+            <div class="tile" style="min-height:140px; justify-content:center; text-align:center">
+              <strong>Photo 1 <span class="chip">PNG/JPG</span></strong>
+              <small>Newborn / first days</small>
+            </div>
+            <div class="tile" style="min-height:140px; justify-content:center; text-align:center">
+              <strong>Photo 2 <span class="chip">PNG/JPG</span></strong>
+              <small>1 month</small>
+            </div>
+          </div>
+          <div class="two" style="margin-top:10px">
+            <div class="tile" style="min-height:140px; justify-content:center; text-align:center">
+              <strong>Photo 3 <span class="chip">PNG/JPG</span></strong>
+              <small>2 months</small>
+            </div>
+            <div class="tile" style="min-height:140px; justify-content:center; text-align:center">
+              <strong>Photo 4 <span class="chip">PNG/JPG</span></strong>
+              <small>Family moment</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tag tag2">📝 Monthly note</div>
+          <h3 style="margin:0 0 8px">A tiny update</h3>
+          <p class="muted" style="margin:0; line-height:1.6" id="monthlyNote">
+            “This month we laughed a lot, slept a little, and fell in love every day.”
+          </p>
+          <div class="divider"></div>
+          <p class="muted" style="margin:0; font-size:12.5px">
+            You can keep one note per month here, or turn it into a full blog later.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="milestones">
+      <div class="section-title">
+        <h2>Milestones</h2>
+        <small>First smile, first steps…</small>
+      </div>
+      <div class="card">
+        <div class="az" style="grid-template-columns: repeat(3,1fr)">
+          <div class="tile">
+            <strong>👶 Birth <span class="chip">Day 0</span></strong>
+            <small id="msBirth">Born on —</small>
+          </div>
+          <div class="tile">
+            <strong>😊 First Smile <span class="chip">Soon</span></strong>
+            <small>Mark the date when it happens.</small>
+          </div>
+          <div class="tile">
+            <strong>🗣️ First Word <span class="chip">Soon</span></strong>
+            <small>“Mama / Baba” — we’re waiting!</small>
+          </div>
+          <div class="tile">
+            <strong>🍌 First Foods <span class="chip">Soon</span></strong>
+            <small>First tastes and funny faces.</small>
+          </div>
+          <div class="tile">
+            <strong>🧸 Favorite Toy <span class="chip">Anytime</span></strong>
+            <small>What makes baby happiest.</small>
+          </div>
+          <div class="tile">
+            <strong>🚶 First Steps <span class="chip">Later</span></strong>
+            <small>Little steps, big celebration.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="az">
+      <div class="section-title">
+        <h2>Baby A–Z</h2>
+        <small>Tap any letter to edit the word</small>
+      </div>
+
+      <div class="card">
+        <p class="muted" style="margin:0 0 12px; line-height:1.55">
+          This is a fun alphabet list for your baby. Click a tile to change the word (example: A = Angel, B = Blessing…).
+        </p>
+
+        <div class="az" id="azGrid"></div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <button class="btn" type="button" onclick="resetAZ()">Reset A–Z</button>
+          <button class="btn ghost" type="button" onclick="copyShareText()">Copy share message</button>
+        </div>
+
+        <p class="muted" style="margin:10px 0 0; font-size:12.5px">
+          Tip: You can keep this private by not sharing publicly, or host it with a password later using other platforms.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <small>Share with family</small>
+      </div>
+
+      <div class="card">
+        <div class="two">
+          <div>
+            <div class="tag">📨 Quick share text</div>
+            <p class="muted" style="margin:0 0 10px; line-height:1.55" id="shareText">
+              Hi! Here’s our baby’s A–Z website. Enjoy the photos and milestones 💖
+            </p>
+            <div class="row">
+              <button class="btn" type="button" onclick="copyShareText()">Copy</button>
+              <button class="btn ghost" type="button" onclick="scrollToId('home')">Back to top</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="tag tag2">🔒 Privacy reminder</div>
+            <p class="muted" style="margin:0; line-height:1.6">
+              For baby safety: avoid posting exact location, school names, or personal IDs. If you want a private site,
+              host it with a password (Squarespace/WordPress options) or share only in family groups.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap" style="padding:0">
+        <div class="card" style="padding:14px 16px">
+          <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+            <span>© <span id="yearNow"></span> <span id="footerName">Baby</span> • Made with love</span>
+            <span class="muted">Single-file website • Works offline</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DEFAULT_AZ = {
+      A: "Angel", B: "Blessing", C: "Cuddle", D: "Dream", E: "Elegant",
+      F: "Funny", G: "Giggles", H: "Hug", I: "Innocent", J: "Joy",
+      K: "Kisses", L: "Love", M: "Miracle", N: "Naughty", O: "Oops",
+      P: "Precious", Q: "Quiet", R: "Rainbow", S: "Smile", T: "Tiny",
+      U: "Unique", V: "Valentine", W: "Wonderful", X: "XOXO",
+      Y: "Yummy", Z: "Zzz"
+    };
+
+    let azData = {...DEFAULT_AZ};
+
+    const el = (id) => document.getElementById(id);
+
+    function toast(msg){
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(()=> t.classList.remove("show"), 1400);
+    }
+
+    function scrollToId(id){
+      const node = document.getElementById(id);
+      if(!node) return;
+      node.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function fmtDate(d){
+      if(!d) return "—";
+      try{
+        return new Intl.DateTimeFormat(undefined, {year:"numeric", month:"long", day:"numeric"}).format(d);
+      }catch{
+        return d.toDateString();
+      }
+    }
+
+    function calcAge(dob){
+      if(!dob) return "—";
+      const now = new Date();
+      let months = (now.getFullYear() - dob.getFullYear()) * 12 + (now.getMonth() - dob.getMonth());
+      if (now.getDate() < dob.getDate()) months -= 1;
+      if (months < 0) return "—";
+      const years = Math.floor(months / 12);
+      const remMonths = months % 12;
+
+      if (years === 0) return `${remMonths} month${remMonths===1?"":"s"}`;
+      if (remMonths === 0) return `${years} year${years===1?"":"s"}`;
+      return `${years} year${years===1?"":"s"} ${remMonths} month${remMonths===1?"":"s"}`;
+    }
+
+    function renderAZ(){
+      const grid = el("azGrid");
+      grid.innerHTML = "";
+      Object.keys(azData).forEach(letter => {
+        const word = azData[letter];
+        const div = document.createElement("button");
+        div.type = "button";
+        div.className = "tile";
+        div.style.cursor = "pointer";
+        div.style.textAlign = "left";
+        div.onclick = () => editLetter(letter);
+        div.innerHTML = `
+          <strong>${letter} <span class="chip">Edit</span></strong>
+          <small>${escapeHtml(word)}</small>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function editLetter(letter){
+      const current = azData[letter] || "";
+      const next = prompt(`Set the word for "${letter}":`, current);
+      if(next === null) return;
+      azData[letter] = next.trim() || current || letter;
+      renderAZ();
+      toast(`Updated ${letter}`);
+    }
+
+    function resetAZ(){
+      azData = {...DEFAULT_AZ};
+      renderAZ();
+      toast("A–Z reset");
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function applyEdits(){
+      const name = el("babyName").value.trim() || "Baby";
+      const dobValue = el("babyDob").value;
+      const city = el("birthCity").value.trim() || "—";
+      const parent = el("parentName").value.trim() || "—";
+      const msg = el("welcomeMessage").value.trim();
+
+      const dob = dobValue ? new Date(dobValue + "T00:00:00") : null;
+
+      el("babyNameDisplay").textContent = name;
+      el("footerName").textContent = name;
+
+      el("siteTitle").textContent = `Welcome to ${name}’s world`;
+      el("siteSubtitle").textContent = msg || "A cozy place for photos, milestones, stories, and a fun A–Z page. Edit the baby name and details below and it updates instantly.";
+
+      el("babyInfoLine").textContent = `Born: ${dob ? fmtDate(dob) : "—"} • City: ${city}`;
+      el("babyAge").textContent = calcAge(dob);
+
+      el("aboutText").textContent = msg
+        ? msg
+        : `This is ${name}’s special corner of the internet. We’ll share memories, cute moments, and milestones for family and friends.`;
+
+      el("msBirth").textContent = `Born on ${dob ? fmtDate(dob) : "—"}`;
+
+      el("shareText").textContent =
+        `Hi! This is ${name}’s A–Z baby website. Enjoy the photos and milestones 💖 (Shared by ${parent}).`;
+
+      toast("Updated!");
+    }
+
+    function fillSample(){
+      el("babyName").value = "Amina";
+      el("babyDob").value = "2025-11-20";
+      el("birthCity").value = "Abu Dhabi, UAE";
+      el("parentName").value = "Basil";
+      el("welcomeMessage").value =
+        "Meet our little sunshine! This page holds our favorite memories, milestones, and an A–Z list full of love.";
+      applyEdits();
+      toast("Sample filled");
+    }
+
+    async function copyShareText(){
+      const text = el("shareText").textContent.trim();
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("Copied!");
+      }catch{
+        // fallback
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        toast("Copied!");
+      }
+    }
+
+    // Init
+    (function init(){
+      el("todayText").textContent = fmtDate(new Date());
+      el("yearNow").textContent = new Date().getFullYear();
+      renderAZ();
+    })();
+  </script>
+</body>
+</html>
